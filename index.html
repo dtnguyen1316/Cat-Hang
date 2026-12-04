@@ -1,88 +1,152 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#242c6b">
 <title>Tính lợi nhuận – Tole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f7ff;--card:#fff;--tx:#1e2540;--mut:#7a84a3;--line:#e8ecf7;--pri:#5b6cff;--pri2:#8a5bff;--pos:#12a36b;--neg:#e5484d;--hl:#f0f3ff;
---in:#eaf2ff;--inb:#8fb2ff;--inc:#1b3fa8;--ok:#dcfce7;--okb:#3fbf72;--okc:#14532d}
-@media(prefers-color-scheme:dark){:root{--bg:#12152a;--card:#1b2040;--tx:#eef0ff;--mut:#9aa3c7;--line:#2a3158;--pri:#8d9bff;--pri2:#b08cff;--pos:#4ade9f;--neg:#ff7b80;--hl:#242b57;
---in:#1f2f66;--inb:#5f86e8;--inc:#dbe6ff;--ok:#14452e;--okb:#3fbf72;--okc:#c9f7da}}
+:root{--bg:#f3f4f9;--card:#fff;--tx:#1b2037;--mut:#69718f;--line:#e2e5f0;--pri:#2f3fa3;--head:#242c6b;--pos:#0f9b63;--neg:#d8393f;--hl:#edeffb;--in:#eaf1ff;--inb:#93b2f5;--inc:#173a9e;--ok:#dcfce7;--okb:#3fbf72;--okc:#14532d;--warn:#d9730d;--sh:0 1px 2px rgba(27,32,55,.06),0 8px 24px rgba(27,32,55,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#10132a;--card:#191d3a;--tx:#eceefe;--mut:#97a0c6;--line:#2a3058;--pri:#93a0ff;--head:#1a2050;--pos:#4ade9f;--neg:#ff7b80;--hl:#232a58;--in:#1f2f66;--inb:#5f86e8;--inc:#dbe6ff;--ok:#14452e;--okc:#c9f7da;--warn:#f5a04a}}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 400px at 10% -10%,#dfe6ff 0,transparent 60%),radial-gradient(900px 400px at 100% 0,#f1e3ff 0,transparent 55%),var(--bg);color:var(--tx);min-height:100vh}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 24px;background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 4px 20px rgba(91,108,255,.3)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:14px/1.45 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+body.lock{overflow:hidden}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+button{font:inherit}
+header{position:relative;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px max(24px,env(safe-area-inset-right)) 22px max(24px,env(safe-area-inset-left));background:var(--head);color:#fff}
+header::after{content:"";position:absolute;left:0;right:0;bottom:7px;border-bottom:2px dashed rgba(255,255,255,.25)}
 h1{font-size:19px;margin:0;font-weight:700}
-.cats{display:flex;gap:4px;background:rgba(255,255,255,.2);padding:4px;border-radius:12px}
-.cats button{border:0;background:transparent;color:#fff;padding:8px 20px;border-radius:9px;font:inherit;cursor:pointer;font-weight:500}
-.cats button.on{background:#fff;color:var(--pri);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.tools{display:flex;gap:12px;align-items:center;color:#fff}
-.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
-.btn{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff;padding:7px 14px;border-radius:9px;font:inherit;cursor:pointer}
-.btn:hover{background:rgba(255,255,255,.3)}
-.subs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px 0;max-width:1350px;margin:auto}
-.subs button{border:1.5px solid var(--line);background:var(--card);color:var(--mut);padding:7px 18px;border-radius:999px;font:inherit;cursor:pointer;font-weight:600}
+.cats{display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
+.cats button{border:0;background:transparent;color:#fff;padding:8px 20px;border-radius:9px;cursor:pointer;font-weight:500}
+.cats button.on{background:#fff;color:#242c6b;font-weight:700}
+.toolbar,main{max-width:1480px;margin:0 auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 24px 0}
+.subs{display:flex;gap:8px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip,.subs button{display:inline-flex;align-items:center;gap:8px;min-height:38px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);padding:6px 16px;border-radius:999px;font-weight:500;cursor:pointer}
+.subs button{color:var(--mut);font-weight:600}
 .subs button.on{border-color:var(--pri);color:var(--pri);background:var(--hl)}
-main{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:18px;padding:14px 24px 18px;max-width:1350px;margin:auto;align-items:start}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}.res{order:-1;position:static!important}.subs{padding:10px 12px 0}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(60,70,140,.08)}
-.res{position:sticky;top:14px}
+.chip:hover{border-color:var(--pri)}
+.chip input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--pri)}
+#lop{width:70px;padding:4px 6px;text-align:center;font:inherit;font-weight:700;color:var(--inc);background:var(--in);border:1.5px solid var(--inb);border-radius:8px}
+.more{position:relative}.more summary{list-style:none}.more summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:25;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:6px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:10px 12px;border-radius:8px;cursor:pointer}
+.menu button:hover{background:var(--hl)}.menu .danger{color:var(--neg)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;padding:14px 24px 24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.tcard{overflow:clip}
+.res{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}
 .res .card{padding:16px}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.kpi{border-radius:12px;padding:12px 14px;background:linear-gradient(135deg,#eef1ff,#f6ecff);color:#1e2540}
-.kpi small{color:#6b74a0;display:block}
-.kpi b{font-size:22px}
-.pos{color:var(--pos)}.neg{color:var(--neg)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{position:sticky;top:0;background:var(--card);color:var(--mut);font-weight:600;font-size:12px;z-index:1}
-.wrap{max-height:none;overflow:visible}
-main>.card{overflow:visible}
-@media(max-width:900px){.wrap{overflow-x:auto}main>.card{overflow:hidden}}
+.sheethead,#bar,#scrim{display:none}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut,.mutc{color:var(--mut)}.hide{display:none!important}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:16px}
+th:last-child,td:last-child{text-align:right;padding-right:16px}
+td:last-child{font-weight:600}
+thead th{position:sticky;top:0;z-index:1;background:var(--card);color:var(--mut);font-weight:600;font-size:12px;padding:10px 8px}
+td.nm{min-width:130px;font-weight:500}
 tr.g td{background:var(--hl);font-weight:700;color:var(--pri);text-align:left}
-tr.g td.r{text-align:center}
+tr.g td.r{text-align:right}
 tr.g{cursor:pointer;user-select:none}
-tr.g:hover td{filter:brightness(.97)}
 .arr{display:inline-block;width:18px;font-size:12px}
+@media(hover:hover){tr[data-i]:hover td{background:var(--hl)}tr.g:hover td{filter:brightness(.97)}}
 tr.act td{background:color-mix(in srgb,var(--okb) 9%,transparent)}
+tr.act td:first-child{box-shadow:inset 3px 0 0 var(--okb)}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-input.q,.res input,input.top{text-align:center;font:inherit;font-weight:700;color:var(--inc);background:var(--in);border:2px solid var(--inb);border-radius:9px;transition:.15s}
-input.q{width:80px;padding:6px;font-size:15px}
-input.top{width:74px;padding:4px 6px;margin-top:4px;display:block;margin-left:auto;margin-right:auto;font-size:13px}
-input.e{width:88px;padding:5px 4px;text-align:center;font:inherit;color:var(--tx);background:transparent;border:1.5px dashed transparent;border-radius:8px;transition:.15s}
+input.q,.res input{text-align:center;font:inherit;font-weight:700;color:var(--inc);background:var(--in);border:2px solid var(--inb);border-radius:9px;transition:.15s}
+input.q{width:78px;padding:6px;font-size:15px}
+input.e{width:84px;padding:5px 4px;text-align:center;font:inherit;color:var(--tx);background:transparent;border:1.5px dashed transparent;border-radius:8px;transition:.15s}
 input.e.ll{width:56px}
 tr:hover input.e{border-color:var(--line)}
 input.e:focus{outline:none;border:1.5px solid var(--pri);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent)}
-input.e.chg{color:#d9730d;font-weight:700;border-color:#f6c28b;background:color-mix(in srgb,#f59e0b 10%,transparent)}
-.mutc{color:var(--mut)}
+input.e.chg{color:var(--warn);font-weight:700;border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
 input.q.has{background:var(--ok);border-color:var(--okb);color:var(--okc)}
 input.q:focus,.res input:focus{outline:none;border-color:var(--pri);background:var(--card);color:var(--tx);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 25%,transparent)}
 input.q::placeholder{color:var(--inb);font-weight:500}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{border-radius:12px;padding:12px 14px;background:var(--hl)}
+.kpi small{color:var(--mut);display:block}
+.kpi b{font-size:22px}
 .res table td,.res table th{padding:6px 4px}
+.res td:first-child{white-space:normal}
 .res td:not(:first-child),.res th:not(:first-child){text-align:center}
-.res input{width:100px;padding:5px 6px}
+.res input{width:100px;max-width:100%;padding:5px 6px}
 .res h3{margin:16px 0 6px;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tot td{font-weight:700;font-size:15px;border-top:2px solid var(--line)}
-.mut{color:var(--mut)}
-.hide{display:none}
+.tot td{font-weight:700;font-size:16px;border-top:2px solid var(--line)}
+@media(max-width:1199px){
+  main{grid-template-columns:1fr;padding:14px 16px calc(92px + env(safe-area-inset-bottom))}
+  .wrap{overflow-x:auto}
+  #bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(27,32,55,.12);cursor:pointer}
+  #barin{display:flex;gap:16px;flex:1;min-width:0}
+  #barin small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
+  #barin b{font-size:16px;font-variant-numeric:tabular-nums}
+  #sheetbtn{border:0;background:var(--pri);color:var(--card);padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;min-height:42px}
+  .res{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:40;max-height:88dvh;background:var(--card);border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+  .res.open{transform:none;visibility:visible;transition:transform .25s ease}
+  .res .card{border:0;box-shadow:none}
+  .sheethead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2;background:var(--card);padding:14px 16px 6px;font-weight:700}
+  .sheethead button{border:0;background:var(--hl);color:var(--pri);padding:8px 14px;border-radius:9px;font-weight:600;cursor:pointer}
+  #scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(10,14,40,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+  #scrim.on{opacity:1;pointer-events:auto}
+}
+@media(max-width:759px){
+  header{padding:12px 14px 20px}
+  h1{font-size:17px}
+  .cats{flex:1 1 100%}.cats button{flex:1;padding:10px}
+  .toolbar{flex-direction:column;align-items:stretch;padding:12px 12px 0}
+  .subs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+  .subs button{flex:none}
+  main{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
+  .wrap{overflow:visible}
+  table,tbody,tr,td{display:block}
+  thead{display:none}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;color:var(--mut);margin-bottom:3px}
+  tr[data-i]{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;padding:12px 14px;border-bottom:1px solid var(--line)}
+  tr[data-i] td,tr[data-i] td:first-child,tr[data-i] td:last-child{padding:0;border:0;text-align:left;white-space:normal;background:transparent!important;box-shadow:none!important}
+  td.nm{grid-column:1/3;font-size:16px;font-weight:700;min-width:0}
+  td.qc{grid-column:3;grid-row:1}
+  td.nq{grid-column:1}
+  td.pc{grid-column:2/4;text-align:right!important}
+  td.nq:empty,td.pc:empty{display:none}
+  td.nq,td.pc{font-size:16px;font-weight:700}
+  tr[data-i].act{background:color-mix(in srgb,var(--okb) 9%,var(--card));box-shadow:inset 3px 0 0 var(--okb)}
+  tr.g{display:flex;align-items:center;gap:10px;padding:13px 14px;background:var(--hl)}
+  tr.g td{display:block;padding:0!important;border:0;background:none!important}
+  tr.g td:first-child{flex:1}
+  input.q,input.e,input.e.ll{width:100%;font-size:16px;padding:9px 6px;min-height:44px}
+  input.e{border:1.5px solid var(--line);background:var(--card)}
+  .res input{font-size:16px;min-height:40px}
+  #lop{font-size:16px;min-height:30px}
+  .chip{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header>
   <h1>🧵 Tính lợi nhuận Tole</h1>
   <div class="cats" id="cats"></div>
-  <div class="tools">
-    <label><input type="checkbox" id="only"> Chỉ hiện dòng đã nhập</label>
-    <button class="btn" id="toggleall">Bung/Thu tất cả</button>
-    <button class="btn" id="resetp">Đặt lại giá gốc</button>
-    <button class="btn" id="clear">Xóa số đã nhập</button>
-  </div>
 </header>
-<div class="subs" id="subs"></div>
+<div class="toolbar">
+  <div class="subs" id="subs"></div>
+  <div class="tools">
+    <label class="chip">Số lớp <input id="lop" type="number" min="1" placeholder="Tất cả" title="Nhập 1 số, áp dụng cho mọi dòng"></label>
+    <label class="chip"><input type="checkbox" id="only"> Chỉ dòng đã nhập</label>
+    <button class="chip" id="toggleall">Bung/Thu tất cả</button>
+    <details class="more" id="more"><summary class="chip" aria-label="Thêm tùy chọn">⋯</summary>
+      <div class="menu"><button id="resetp">Đặt lại giá gốc</button><button id="clear" class="danger">Xóa số đã nhập</button></div></details>
+  </div>
+</div>
 <main>
-  <div class="card"><div class="wrap"><table>
-    <thead><tr><th>Loại đồ</th><th>Số lớp<input class="top" id="lop" type="number" min="1" placeholder="Tất cả" title="Nhập 1 số, áp dụng cho mọi dòng"></th><th>Chi phí/bộ</th><th>Giá bán/bộ</th><th>Xuất hiện</th><th>Số lượng</th><th id="lastth">Lợi (sau CP)</th></tr></thead>
+  <div class="card tcard"><div class="wrap"><table>
+    <thead><tr><th>Loại đồ</th><th>Số lớp</th><th>Chi phí/bộ</th><th>Giá bán/bộ</th><th>Xuất hiện</th><th>Số lượng</th><th id="lastth">Lợi (sau CP)</th></tr></thead>
     <tbody id="body"></tbody></table></div></div>
-  <aside class="res"><div class="card" id="res"></div></aside>
+  <aside class="res" id="resw" role="dialog" aria-label="Kết quả"><div class="sheethead"><span>Kết quả</span><button id="closesheet">Đóng</button></div><div class="card" id="res"></div></aside>
 </main>
+<div id="bar"><div id="barin"></div><button id="sheetbtn" aria-controls="resw">Chi tiết</button></div>
+<div id="scrim"></div>
 <script>
 const DATA={"Gái ko nút":{"cat":"Tole Bé","label":"Gái thường","type":"be","rows":[["TD0",110.0,8000.0,26000.0],["TD1",110.0,8000.0,27000.0],["TD2",110.0,8000.0,28000.0],["TD3",110.0,8000.0,29000.0],["TD4",110.0,8000.0,30000.0],["TD5",110.0,8000.0,31000.0],["TD6",110.0,8000.0,32000.0],["TD7",110.0,8000.0,34000.0],["TD8",110.0,8500.0,36000.0],["TD9",110.0,8500.0,38000.0],["TD10",110.0,8500.0,40000.0],["TD11",110.0,8500.0,42000.0],["TD12",110.0,8500.0,44000.0],["TD13",110.0,8500.0,47000.0],["TD14",110.0,8500.0,49000.0],["TD15",110.0,8500.0,51000.0],["L0",110.0,8000.0,20000.0],["L1",110.0,8000.0,21000.0],["L2",110.0,8000.0,22000.0],["L3",110.0,8000.0,23000.0],["L4",110.0,8000.0,24000.0],["L5",110.0,8000.0,25000.0],["L6",110.0,8000.0,26000.0],["L7",110.0,8000.0,28000.0],["L8",110.0,8500.0,30000.0],["L9",110.0,8500.0,32000.0],["L10",110.0,8500.0,34000.0],["L11",110.0,8500.0,36000.0],["L12",110.0,8500.0,38000.0],["L13",110.0,8500.0,41000.0],["L14",110.0,8500.0,43000.0],["L15",110.0,8500.0,45000.0],["L16",110.0,8500.0,48000.0],["L17",110.0,8500.0,51000.0],["L18",110.0,8500.0,54000.0],["LTN0",110.0,8000.0,22000.0],["LTN1",110.0,8000.0,23000.0],["LTN2",110.0,8000.0,24000.0],["LTN3",110.0,8000.0,25000.0],["LTN4",110.0,8000.0,26000.0],["LTN5",110.0,8000.0,27000.0],["LTN6",110.0,8000.0,28000.0],["LTN7",110.0,8000.0,30000.0],["LTN8",110.0,8500.0,32000.0],["LTN9",110.0,8500.0,34000.0],["LTN10",110.0,8500.0,36000.0],["LTN11",110.0,8500.0,38000.0],["LTN12",110.0,8500.0,40000.0],["LTN13",110.0,8500.0,43000.0],["LTN14",110.0,8500.0,45000.0],["LTN15",110.0,8500.0,47000.0],["LTN16",110.0,8500.0,50000.0],["DNT0",110.0,8000.0,24000.0],["DNT1",110.0,8000.0,25000.0],["DNT2",110.0,8000.0,26000.0],["DNT3",110.0,8000.0,27000.0],["DNT4",110.0,8000.0,28000.0],["DNT5",110.0,8000.0,29000.0],["DNT6",110.0,8000.0,30000.0],["DNT7",110.0,8000.0,32000.0],["DNT8",110.0,8500.0,34000.0],["DNT9",110.0,8500.0,36000.0],["DNT10",110.0,8500.0,38000.0],["DNT11",110.0,8500.0,40000.0],["DNT12",110.0,8500.0,42000.0],["DNT13",110.0,8500.0,45000.0],["DNT14",110.0,8500.0,47000.0],["DNT15",110.0,8500.0,49000.0],["ĐÙI TN0",110.0,8000.0,23000.0],["ĐÙI TN1",110.0,8000.0,24000.0],["ĐÙI TN2",110.0,8000.0,25000.0],["ĐÙI TN3",110.0,8000.0,26000.0],["ĐÙI TN4",110.0,8000.0,27000.0],["ĐÙI TN5",110.0,8000.0,28000.0],["ĐÙI TN6",110.0,8000.0,29000.0],["ĐÙI TN7",110.0,8000.0,31000.0],["ĐÙI TN8",110.0,8500.0,33000.0],["ĐÙI TN9",110.0,8500.0,35000.0],["ĐÙI TN10",110.0,8500.0,37000.0],["ĐÙI TN11",110.0,8500.0,39000.0],["ĐÙI TN12",110.0,8500.0,41000.0],["Babydoll Đùi TN0",110.0,8500.0,26000.0],["Babydoll Đùi TN1",110.0,8500.0,27000.0],["Babydoll Đùi TN2",110.0,8500.0,28000.0],["Babydoll Đùi TN3",110.0,8500.0,29000.0],["Babydoll Đùi TN4",110.0,8500.0,30000.0],["Babydoll Đùi TN5",110.0,8500.0,31000.0],["Babydoll Đùi TN6",110.0,8500.0,32000.0],["Babydoll Đùi TN7",110.0,8500.0,34000.0],["Babydoll Đùi TN8",110.0,9000.0,36000.0],["Babydoll Đùi TN9",110.0,9000.0,38000.0],["Babydoll Đùi TN10",110.0,9000.0,40000.0],["Babydoll Đùi TN11",110.0,9000.0,42000.0],["Babydoll Đùi TN12",110.0,9000.0,44000.0],["Babydoll Dài TD0",110.0,8000.0,29000.0],["Babydoll Dài TD1",110.0,8000.0,30000.0],["Babydoll Dài TD2",110.0,8000.0,31000.0],["Babydoll Dài TD3",110.0,8000.0,32000.0],["Babydoll Dài TD4",110.0,8000.0,33000.0],["Babydoll Dài TD5",110.0,8000.0,34000.0],["Babydoll Dài TD6",110.0,8000.0,35000.0],["Babydoll Dài TD7",110.0,8000.0,37000.0],["Babydoll Dài TD8",110.0,8500.0,39000.0],["Babydoll Dài TD9",110.0,8500.0,41000.0],["Babydoll Dài TD10",110.0,8500.0,43000.0],["Babydoll Dài TD11",110.0,8500.0,45000.0],["Babydoll Dài TD12",110.0,8500.0,47000.0],["Babydoll Dài TD13",110.0,8500.0,50000.0],["Babydoll Dài TD14",110.0,8500.0,52000.0],["Babydoll Dài TD15",110.0,8500.0,54000.0]],"fabric":[[980.0,23000.0],[980.0,21000.0]]},"Trai":{"cat":"Tole Bé","label":"Trai","type":"be","rows":[["TD0",110.0,8500.0,26000.0],["TD1",110.0,8500.0,27000.0],["TD2",110.0,8500.0,28000.0],["TD3",120.0,8500.0,29000.0],["TD4",120.0,8500.0,30000.0],["TD5",120.0,8500.0,31000.0],["TD6",120.0,8500.0,32000.0],["TD7",120.0,8500.0,34000.0],["TD8",120.0,9000.0,36000.0],["TD9",120.0,9000.0,38000.0],["TD10",120.0,9000.0,40000.0],["TD11",110.0,9000.0,42000.0],["TD12",110.0,9000.0,44000.0],["TD13",110.0,9000.0,47000.0],["TD14",110.0,9000.0,49000.0],["TD15",110.0,9000.0,51000.0],["L0",110.0,8500.0,20000.0],["L1",110.0,8500.0,21000.0],["L2",110.0,8500.0,22000.0],["L3",110.0,8500.0,23000.0],["L4",110.0,8500.0,24000.0],["L5",110.0,8500.0,25000.0],["L6",110.0,8500.0,26000.0],["L7",110.0,8500.0,28000.0],["L8",110.0,9000.0,30000.0],["L9",110.0,9000.0,32000.0],["L10",110.0,9000.0,34000.0],["L11",110.0,9000.0,36000.0],["L12",110.0,9000.0,38000.0],["L13",110.0,9000.0,41000.0],["L14",110.0,9000.0,43000.0],["L15",110.0,9000.0,45000.0],["L16",110.0,9000.0,47000.0],["L17",110.0,9000.0,49000.0],["L18",110.0,9000.0,51000.0],["LTN0",110.0,8500.0,22000.0],["LTN1",110.0,8500.0,23000.0],["LTN2",110.0,8500.0,24000.0],["LTN3",110.0,8500.0,25000.0],["LTN4",110.0,8500.0,26000.0],["LTN5",110.0,8500.0,27000.0],["LTN6",110.0,8500.0,28000.0],["LTN7",110.0,8500.0,30000.0],["LTN8",110.0,9000.0,32000.0],["LTN9",110.0,9000.0,34000.0],["LTN10",110.0,9000.0,36000.0],["LTN11",110.0,9000.0,38000.0],["LTN12",110.0,9000.0,40000.0],["LTN13",110.0,9000.0,43000.0],["LTN14",110.0,9000.0,45000.0],["LTN15",110.0,9000.0,47000.0],["LTN16",110.0,9000.0,49000.0],["DNT0",110.0,8500.0,24000.0],["DNT1",110.0,8500.0,25000.0],["DNT2",110.0,8500.0,26000.0],["DNT3",110.0,8500.0,27000.0],["DNT4",110.0,8500.0,28000.0],["DNT5",110.0,8500.0,29000.0],["DNT6",110.0,8500.0,30000.0],["DNT7",110.0,8500.0,32000.0],["DNT8",110.0,9000.0,34000.0],["DNT9",110.0,9000.0,36000.0],["DNT10",110.0,9000.0,38000.0],["DNT11",110.0,9000.0,40000.0],["DNT12",110.0,9000.0,42000.0],["DNT13",110.0,9000.0,45000.0],["DNT14",110.0,9000.0,47000.0],["DNT15",110.0,9000.0,49000.0]],"fabric":[[980.0,23000.0],[980.0,20500.0]]},"Tole Lớn 2":{"cat":"Tole Lớn","label":"Tole Lớn","type":"be","flat":true,"rows":[["Đùi Lớn",110,12000,50000],["Tole Lớn Lửng CT",110,12500,59000],["Tole Lớn Dài CT",110,12500,59000],["Tole Lớn Dài TD, Lỡ",110,12500,70000],["Tole Lớn",110,12500,75000],["Babydoll Đùi TN",110,12500,60000],["Babydoll Dài TD",110,12500,80000]],"fabric":[[980.0,23000.0],[980.0,21000.0]]}};
 const $=s=>document.querySelector(s);
@@ -122,11 +186,11 @@ function renderTable(){
   rows.forEach((r,i)=>{
     const g=gi[i];
     if(grouped&&g!==last){last=g;html+=`<tr class="g" data-g="${g}"><td colspan="5"><span class="arr"></span>${r[0].replace(/\s*\d+$/,'')}</td><td class="r" id="gq-${g}"></td><td class="r" id="gp-${g}"></td></tr>`}
-    html+=`<tr data-i="${i}" data-g="${g}"><td>${r[0]}</td><td><input class="e ll${S().l[i]!==undefined&&S().l[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="l" data-i="${i}" value="${fmtI(LOP(i))}"></td>
-    <td><input class="e${S().c[i]!==undefined&&S().c[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="c" data-i="${i}" value="${fmtI(S().c[i]??r[2])}"></td>
-    <td><input class="e${S().p[i]!==undefined&&S().p[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="p" data-i="${i}" value="${fmtI(S().p[i]??r[3])}"></td>
-    <td><input class="q" type="number" min="0" step="any" inputmode="decimal" data-i="${i}" value="${q[i]??''}" placeholder="0"></td>
-    <td id="n${i}"></td><td id="p${i}"></td></tr>`;
+    html+=`<tr data-i="${i}" data-g="${g}"><td class="nm">${r[0]}</td><td data-label="Số lớp"><input class="e ll${S().l[i]!==undefined&&S().l[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="l" data-i="${i}" value="${fmtI(LOP(i))}"></td>
+    <td data-label="Chi phí/bộ"><input class="e${S().c[i]!==undefined&&S().c[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="c" data-i="${i}" value="${fmtI(S().c[i]??r[2])}"></td>
+    <td data-label="Giá bán/bộ"><input class="e${S().p[i]!==undefined&&S().p[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="p" data-i="${i}" value="${fmtI(S().p[i]??r[3])}"></td>
+    <td class="qc" data-label="Xuất hiện"><input class="q" aria-label="Xuất hiện" type="number" min="0" step="any" inputmode="decimal" data-i="${i}" value="${q[i]??''}" placeholder="0"></td>
+    <td class="nq" id="n${i}" data-label="Số lượng"></td><td class="pc" id="p${i}" data-label="${d.type==='be'?'Lợi (sau CP)':'Thành tiền'}"></td></tr>`;
   });
   $('#body').innerHTML=html;$('#lop').value=S().lop;
 }
@@ -149,6 +213,7 @@ function renderRes(){
   <table><thead>${head}</thead><tbody>
   ${row('Giá bán <b>+</b> → Lợi nhuận','ap')}${row('Lời 1 bộ','apu','m')}${row('Tỷ suất (%)','apc','m')}
   ${row('Giá bán <b>−</b> → Lợi nhuận','am')}${row('Lời 1 bộ','amu','m')}${row('Tỷ suất (%)','amc','m')}</tbody></table>`;
+  $('#barin').innerHTML=`<div><small>Tổng bộ</small><b id="b-n">0</b></div>`+I.map(i=>`<div><small>${be?'Lợi PA '+(i+1):'Lợi nhuận'}</small><b id="b-pf${i}">—</b></div>`).join('');
 }
 function calc(){
   const d=cur(),rows=d.rows,q=S().q,f=fab(),adj=+S().adj||0,be=d.type==='be',gi=GI(rows);
@@ -162,7 +227,7 @@ function calc(){
   });
   if(be&&!d.flat)for(const g in gq){$('#gq-'+g).textContent=gq[g]?fmt(gq[g])+' bộ':'';$('#gp-'+g).textContent=gp[g]?fmt(gp[g]):''}
   const hang=rev-sew;
-  $('#k-n').textContent=fmt(n);$('#k-rev').textContent=fmt(be?rev:hang);
+  $('#k-n').textContent=fmt(n);$('#b-n').textContent=fmt(n);$('#k-rev').textContent=fmt(be?rev:hang);
   const set=(k,i,v,c)=>{const e=$(`#r-${k}${i}`);if(!e)return;e.textContent=v;e.className=c||''};
   const pct=(p,den)=>den?(p/den*100).toFixed(1):'—';
   f.forEach((fv,i)=>{
@@ -170,7 +235,7 @@ function calc(){
     const pf=be?rev-cost:hang-fb,den=be?cost:hang;
     set('fab',i,fmt(fb));
     if(be){set('sew',i,fmt(sew));set('cost',i,fmt(cost))}else set('hang',i,fmt(hang));
-    set('pf',i,fmt(pf),cls(pf));$(`#r-pf${i}`).style.fontWeight=700;
+    set('pf',i,fmt(pf),cls(pf));$(`#r-pf${i}`).style.fontWeight=700;{const b=$('#b-pf'+i);if(b){b.textContent=fmt(pf);b.className=cls(pf)}}
     set('pu',i,n?fmt(pf/n):'—');set('pc',i,pct(pf,den));
     const pa=pf+n*adj,pm=pf-n*adj,da=be?den:den+n*adj,dm=be?den:den-n*adj;
     set('ap',i,fmt(pa),cls(pa));set('apu',i,n?fmt(pa/n):'—');set('apc',i,pct(pa,da));
@@ -227,5 +292,11 @@ $('#toggleall').onclick=()=>{const gs=[...new Set(GI(cur().rows))],o=S().open,al
   gs.forEach(g=>o[g]=!allOpen);save();filter()};
 $('#resetp').onclick=()=>{const s=S();s.c={};s.p={};s.l={};s.lop='';save();renderTable();calc()};
 $('#clear').onclick=()=>{if(confirm(`Xóa toàn bộ số "Xuất hiện" của ${cur().cat} – ${cur().label}?`)){S().q={};save();renderTable();calc()}};
+const openSheet=o=>{$('#resw').classList.toggle('open',o);$('#scrim').classList.toggle('on',o);document.body.classList.toggle('lock',o)};
+document.addEventListener('click',e=>{
+  if(e.target.closest('#bar'))openSheet(true);
+  else if(e.target.id==='scrim'||e.target.closest('#closesheet'))openSheet(false);
+  const m=$('#more');if(m.open&&(!m.contains(e.target)||e.target.closest('.menu button')))m.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openSheet(false);$('#more').open=false}});
 renderAll();
 </script></body></html>
