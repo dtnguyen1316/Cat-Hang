@@ -77,6 +77,42 @@ input.q::placeholder{color:var(--inb);font-weight:500}
 .res input{width:100px;max-width:100%;padding:5px 6px}
 .res h3{margin:16px 0 6px;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tot td{font-weight:700;font-size:16px;border-top:2px solid var(--line)}
+
+/* ===== Redesign v2 ===== */
+:root{--r:16px;--sh:0 1px 2px rgba(27,32,55,.05),0 10px 30px -10px rgba(27,32,55,.14)}
+body{font-size:14.5px;background:radial-gradient(1200px 400px at 50% -200px,color-mix(in srgb,var(--pri) 10%,transparent),transparent),var(--bg)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--tx);border-bottom:1px solid var(--line);padding:10px max(24px,env(safe-area-inset-right)) 10px max(24px,env(safe-area-inset-left))}
+header::after{display:none}
+h1{font-size:18px;letter-spacing:-.01em}
+.cats{background:var(--hl);padding:4px;border-radius:999px}
+.cats button{color:var(--mut);border-radius:999px;padding:8px 20px;font-weight:600;transition:.15s}
+.cats button.on{background:var(--pri);color:var(--card);box-shadow:0 2px 8px color-mix(in srgb,var(--pri) 40%,transparent)}
+.toolbar{padding-top:16px;gap:12px 16px}
+.tools{gap:8px}
+.chip{min-height:40px;box-shadow:0 1px 2px rgba(27,32,55,.04)}
+.sizebox{background:var(--ok);border-color:var(--okb);color:var(--okc);font-weight:600;cursor:default}
+.sizebox b{display:inline-grid;place-items:center;min-width:34px;height:28px;padding:0 8px;border-radius:8px;background:var(--okb);color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.sizebox.zero{background:var(--card);border-color:var(--line);color:var(--mut)}
+.sizebox.zero b{background:var(--line);color:var(--mut)}
+main{gap:20px;padding-top:16px}
+.card{border-radius:var(--r)}
+thead th{text-transform:uppercase;letter-spacing:.04em;font-size:11px;padding:12px 8px;border-bottom:1.5px solid var(--line)}
+tbody tr[data-i] td{padding:7px 8px}
+td.nm{font-weight:600}
+tr.g td{background:var(--hl);font-size:13.5px;border-bottom:1px solid var(--line)}
+.gs{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--ok);color:var(--okc);font-size:12px;font-weight:600}
+.gs:empty{display:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.kpis .kpi{background:var(--hl)}
+.kpis .kpi.size{background:var(--ok);color:var(--okc)}
+.kpis .kpi.size small{color:inherit;opacity:.8}
+.kpis .kpi.wide{grid-column:1/-1}
+.kpi small{font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.res table thead th{text-transform:none;letter-spacing:0;font-size:12px}
+.tot td{font-size:17px}
+#barin b{font-size:15px}
+#barin .sz b{color:var(--okb)}
 @media(max-width:1199px){
   main{grid-template-columns:1fr;padding:14px 16px calc(92px + env(safe-area-inset-bottom))}
   .wrap{overflow-x:auto}
@@ -132,6 +168,7 @@ input.q::placeholder{color:var(--inb);font-weight:500}
 <div class="toolbar">
   <div class="subs" id="subs"></div>
   <div class="tools">
+    <div class="chip sizebox zero" id="sizebox" title="Tổng số lần xuất hiện đã nhập">Số size <b id="tsize">0</b></div>
     <label class="chip">Số lớp <input id="lop" type="number" min="1" placeholder="Tất cả" title="Nhập 1 số, áp dụng cho mọi dòng"></label>
     <label class="chip"><input type="checkbox" id="only"> Chỉ dòng đã nhập</label>
     <button class="chip" id="toggleall">Bung/Thu tất cả</button>
@@ -185,7 +222,7 @@ function renderTable(){
   $('#lastth').textContent=d.type==='be'?'Lợi (sau CP)':'Thành tiền';
   rows.forEach((r,i)=>{
     const g=gi[i];
-    if(grouped&&g!==last){last=g;html+=`<tr class="g" data-g="${g}"><td colspan="5"><span class="arr"></span>${r[0].replace(/\s*\d+$/,'')}</td><td class="r" id="gq-${g}"></td><td class="r" id="gp-${g}"></td></tr>`}
+    if(grouped&&g!==last){last=g;html+=`<tr class="g" data-g="${g}"><td colspan="5"><span class="arr"></span>${r[0].replace(/\s*\d+$/,'')}<span class="gs" id="gs-${g}"></span></td><td class="r" id="gq-${g}"></td><td class="r" id="gp-${g}"></td></tr>`}
     html+=`<tr data-i="${i}" data-g="${g}"><td class="nm">${r[0]}</td><td data-label="Số lớp"><input class="e ll${S().l[i]!==undefined&&S().l[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="l" data-i="${i}" value="${fmtI(LOP(i))}"></td>
     <td data-label="Chi phí/bộ"><input class="e${S().c[i]!==undefined&&S().c[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="c" data-i="${i}" value="${fmtI(S().c[i]??r[2])}"></td>
     <td data-label="Giá bán/bộ"><input class="e${S().p[i]!==undefined&&S().p[i]!==''?' chg':''}" type="text" inputmode="numeric" data-e="p" data-i="${i}" value="${fmtI(S().p[i]??r[3])}"></td>
@@ -201,8 +238,8 @@ function renderRes(){
   const head=`<tr><th></th>${I.map(i=>`<th>${be?'Phương án '+(i+1):'Kết quả'}</th>`).join('')}</tr>`;
   const row=(l,k,c)=>`<tr${c==='tot'?' class="tot"':''}><td${c==='m'?' class="mut"':''}>${l}</td>${cells(k)}</tr>`;
   $('#res').innerHTML=`
-  <div class="big"><div class="kpi"><small>Tổng số bộ</small><b id="k-n">0</b></div>
-  <div class="kpi"><small>${be?'Doanh thu':'Tổng hàng bán'}</small><b id="k-rev">0</b></div></div>
+  <div class="kpis"><div class="kpi size"><small>Tổng size</small><b id="k-size">0</b></div><div class="kpi"><small>Tổng số bộ</small><b id="k-n">0</b></div>
+  <div class="kpi wide"><small>${be?'Doanh thu':'Tổng hàng bán'}</small><b id="k-rev">0</b></div></div>
   <table><thead>${head}</thead><tbody>
   <tr><td>Số lượng vải</td>${inp(0)}</tr>
   <tr><td>Đơn giá vải</td>${inp(1)}</tr>
@@ -213,21 +250,21 @@ function renderRes(){
   <table><thead>${head}</thead><tbody>
   ${row('Giá bán <b>+</b> → Lợi nhuận','ap')}${row('Lời 1 bộ','apu','m')}${row('Tỷ suất (%)','apc','m')}
   ${row('Giá bán <b>−</b> → Lợi nhuận','am')}${row('Lời 1 bộ','amu','m')}${row('Tỷ suất (%)','amc','m')}</tbody></table>`;
-  $('#barin').innerHTML=`<div><small>Tổng bộ</small><b id="b-n">0</b></div>`+I.map(i=>`<div><small>${be?'Lợi PA '+(i+1):'Lợi nhuận'}</small><b id="b-pf${i}">—</b></div>`).join('');
+  $('#barin').innerHTML=`<div class="sz"><small>Size</small><b id="b-size">0</b></div><div><small>Tổng bộ</small><b id="b-n">0</b></div>`+I.map(i=>`<div><small>${be?'Lợi PA '+(i+1):'Lợi nhuận'}</small><b id="b-pf${i}">—</b></div>`).join('');
 }
 function calc(){
   const d=cur(),rows=d.rows,q=S().q,f=fab(),adj=+S().adj||0,be=d.type==='be',gi=GI(rows);
-  let n=0,rev=0,sew=0;const gq={},gp={};
+  let n=0,rev=0,sew=0,sz=0;const gq={},gp={},gz={};
   rows.forEach((r,i)=>{
     const e=parseFloat(q[i])||0,qty=LOP(i)*e,c=COST(i),pr=PRICE(i),p=(pr-c)*qty,g=gi[i];
-    n+=qty;rev+=qty*pr;sew+=qty*c;
+    n+=qty;rev+=qty*pr;sew+=qty*c;sz+=e;gz[g]=(gz[g]||0)+e;
     $('#n'+i).textContent=qty?fmt(qty):'';$('#p'+i).textContent=qty?fmt(p):'';
     const tr=$(`tr[data-i="${i}"]`);tr.classList.toggle('act',e>0);tr.querySelector('input.q').classList.toggle('has',e>0);
     gq[g]=(gq[g]||0)+qty;gp[g]=(gp[g]||0)+p;
   });
-  if(be&&!d.flat)for(const g in gq){$('#gq-'+g).textContent=gq[g]?fmt(gq[g])+' bộ':'';$('#gp-'+g).textContent=gp[g]?fmt(gp[g]):''}
+  if(be&&!d.flat)for(const g in gq){$('#gs-'+g).textContent=gz[g]?fmt(gz[g])+' size':'';$('#gq-'+g).textContent=gq[g]?fmt(gq[g])+' bộ':'';$('#gp-'+g).textContent=gp[g]?fmt(gp[g]):''}
   const hang=rev-sew;
-  $('#k-n').textContent=fmt(n);$('#b-n').textContent=fmt(n);$('#k-rev').textContent=fmt(be?rev:hang);
+  const szt=Math.round(sz*100)/100;$('#tsize').textContent=szt;$('#k-size').textContent=szt;$('#b-size').textContent=szt;$('#sizebox').classList.toggle('zero',!sz);$('#k-n').textContent=fmt(n);$('#b-n').textContent=fmt(n);$('#k-rev').textContent=fmt(be?rev:hang);
   const set=(k,i,v,c)=>{const e=$(`#r-${k}${i}`);if(!e)return;e.textContent=v;e.className=c||''};
   const pct=(p,den)=>den?(p/den*100).toFixed(1):'—';
   f.forEach((fv,i)=>{
